@@ -1,50 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import Footer from "../components/Footer";
+import { useCart } from "../context/CartContext";
 
 export default function Cart() {
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: "Classic White Shirt",
-      price: 89,
-      quantity: 2,
-      size: "M",
-      color: "White",
-      image: "/bg.jpeg"
-    },
-    {
-      id: 2,
-      name: "Wool Overcoat",
-      price: 449,
-      quantity: 1,
-      size: "L",
-      color: "Navy",
-      image: "/bg.jpeg"
-    },
-    {
-      id: 3,
-      name: "Cashmere Sweater",
-      price: 219,
-      quantity: 1,
-      size: "M",
-      color: "Gray",
-      image: "/bg.jpeg"
-    }
-  ]);
-
-  const updateQuantity = (id: number, newQuantity: number) => {
-    if (newQuantity < 1) return;
-    setCartItems(cartItems.map(item => 
-      item.id === id ? { ...item, quantity: newQuantity } : item
-    ));
-  };
-
-  const removeItem = (id: number) => {
-    setCartItems(cartItems.filter(item => item.id !== id));
-  };
+  const { cartItems, updateQuantity, removeFromCart } = useCart();
 
   const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const shipping = subtotal > 200 ? 0 : 15;
@@ -116,7 +77,7 @@ export default function Cart() {
                             <p className="text-sm text-gray-600">Size: {item.size} | Color: {item.color}</p>
                           </div>
                           <button 
-                            onClick={() => removeItem(item.id)}
+                            onClick={() => removeFromCart(item.id)}
                             className="text-gray-400 hover:text-red-500 transition"
                           >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import Footer from "../components/Footer";
+import { useCart } from "../context/CartContext";
 
 export default function Collections() {
+  const { cartCount, addToCart } = useCart();
   const [activeFilter, setActiveFilter] = useState("All");
 
   const products = [
@@ -127,7 +129,7 @@ export default function Collections() {
             <Link href="/contact" className="text-gray-700 hover:text-gray-900">Contact</Link>
           </div>
           <Link href="/cart" className="bg-gray-900 text-white px-6 py-2 rounded-full text-sm hover:bg-gray-800 transition">
-            Cart
+            Cart {cartCount > 0 && `(${cartCount})`}
           </Link>
         </div>
       </nav>
@@ -201,7 +203,19 @@ export default function Collections() {
                   <p className="text-sm text-gray-600 mb-3">{product.color}</p>
                   <div className="flex items-center justify-between">
                     <span className="text-xl font-bold text-gray-900">{product.price}</span>
-                    <button className="bg-gray-900 text-white px-4 py-2 rounded-full text-sm hover:bg-gray-800 transition">
+                    <button 
+                      onClick={() => {
+                        addToCart({
+                          id: product.id,
+                          name: product.name,
+                          price: parseInt(product.price.replace('$', '')),
+                          size: "M",
+                          color: product.color,
+                          image: product.image
+                        });
+                      }}
+                      className="bg-gray-900 text-white px-4 py-2 rounded-full text-sm hover:bg-gray-800 transition"
+                    >
                       Add to Cart
                     </button>
                   </div>

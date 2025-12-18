@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import Footer from "../components/Footer";
+import { useCart } from "../context/CartContext";
 
 export default function Shop() {
+  const { cartCount, addToCart } = useCart();
   const [sortBy, setSortBy] = useState("featured");
   const [priceRange, setPriceRange] = useState("all");
 
@@ -134,7 +136,7 @@ export default function Shop() {
             <Link href="/contact" className="text-gray-700 hover:text-gray-900">Contact</Link>
           </div>
           <Link href="/cart" className="bg-gray-900 text-white px-6 py-2 rounded-full text-sm hover:bg-gray-800 transition">
-            Cart
+            Cart {cartCount > 0 && `(${cartCount})`}
           </Link>
         </div>
       </nav>
@@ -238,6 +240,18 @@ export default function Shop() {
 
                   <button
                     disabled={!product.inStock}
+                    onClick={() => {
+                      if (product.inStock) {
+                        addToCart({
+                          id: product.id,
+                          name: product.name,
+                          price: product.price,
+                          size: "M",
+                          color: product.category,
+                          image: product.image
+                        });
+                      }
+                    }}
                     className={`w-full py-3 rounded-lg font-semibold transition ${
                       product.inStock
                         ? "bg-gray-900 text-white hover:bg-gray-800"

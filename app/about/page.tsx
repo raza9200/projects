@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import Footer from "../components/Footer";
+import { useCart } from "../context/CartContext";
 
 export default function About() {
+  const { cartCount } = useCart();
+
   return (
     <div className="relative min-h-screen">
       {/* Navigation */}
@@ -19,7 +24,7 @@ export default function About() {
             <Link href="/contact" className="text-gray-700 hover:text-gray-900">Contact</Link>
           </div>
           <Link href="/cart" className="bg-gray-900 text-white px-6 py-2 rounded-full text-sm hover:bg-gray-800 transition">
-            Cart
+            Cart {cartCount > 0 && `(${cartCount})`}
           </Link>
         </div>
       </nav>

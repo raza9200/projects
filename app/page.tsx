@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import Footer from "./components/Footer";
+import { useCart } from "./context/CartContext";
 
 export default function Home() {
+  const { cartCount } = useCart();
   const scrollToCollections = () => {
     document.getElementById('collections-section')?.scrollIntoView({ 
       behavior: 'smooth' 
@@ -26,7 +28,7 @@ export default function Home() {
             <Link href="/contact" className="text-gray-700 hover:text-gray-900">Contact</Link>
           </div>
           <Link href="/cart" className="bg-gray-900 text-white px-6 py-2 rounded-full text-sm hover:bg-gray-800 transition">
-            Cart
+            Cart {cartCount > 0 && `(${cartCount})`}
           </Link>
         </div>
       </nav>
