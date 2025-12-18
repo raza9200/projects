@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Footer from "./components/Footer";
 
 export default function Home() {
   const scrollToCollections = () => {
@@ -172,6 +173,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

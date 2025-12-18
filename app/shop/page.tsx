@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import Footer from "../components/Footer";
 
 export default function Shop() {
   const [sortBy, setSortBy] = useState("featured");
@@ -257,6 +258,8 @@ export default function Shop() {
           )}
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

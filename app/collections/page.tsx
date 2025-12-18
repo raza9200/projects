@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import Footer from "../components/Footer";
 
 export default function Collections() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -210,6 +211,8 @@ export default function Collections() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

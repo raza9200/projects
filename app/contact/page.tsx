@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Footer from "../components/Footer";
 
 export default function Contact() {
   return (
@@ -277,6 +278,8 @@ export default function Contact() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }
