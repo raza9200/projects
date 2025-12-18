@@ -3,7 +3,6 @@ import Link from "next/link";
 export default function Contact() {
   return (
     <div className="relative min-h-screen">
-      {/* Navigation */}
       <nav className="fixed top-8 left-1/2 -translate-x-1/2 z-50">
         <div className="bg-white rounded-full shadow-lg px-6 py-3 flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2">
@@ -22,171 +21,258 @@ export default function Contact() {
         </div>
       </nav>
 
-      {/* Content */}
-      <main className="relative min-h-screen px-4 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-6xl mx-auto pt-32 pb-20">
+      <main className="relative min-h-screen bg-white">
+        <div className="relative h-[70vh] overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
+          <img src="/bg.jpeg" alt="Contact VOGUE" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 z-20 flex items-center justify-center px-4">
+            <div className="text-center text-white max-w-4xl">
+              <h1 className="text-7xl font-bold mb-6 tracking-tight">Let's Talk Fashion</h1>
+              <p className="text-2xl font-light leading-relaxed">
+                We're here to help you discover your perfect style. Reach out for personalized assistance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 py-24">
           <div className="text-center mb-16">
-            <h1 className="text-6xl font-bold text-gray-900 mb-6">
-              Get in Touch
-            </h1>
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">Get In Touch</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Have questions about our products or need styling advice? We're here to help.
+              Choose your preferred way to connect with our team.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            {/* Contact Form */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-200">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a message</h2>
+          <div className="grid md:grid-cols-3 gap-8 mb-20">
+            <div className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Email Us</h3>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Drop us a line and we'll respond within 24 hours.
+              </p>
+              <p className="text-purple-600 font-semibold">hello@vogue.fashion</p>
+            </div>
+
+            <div className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Call Us</h3>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Speak with our styling experts Mon-Sun, 9AM-9PM EST.
+              </p>
+              <p className="text-blue-600 font-semibold">+1 (555) VOGUE-01</p>
+            </div>
+
+            <div className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Visit Us</h3>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                Experience our collection at our flagship store.
+              </p>
+              <p className="text-orange-600 font-semibold">456 Fashion Avenue<br />New York, NY 10018</p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div className="relative h-[600px] rounded-2xl overflow-hidden shadow-2xl">
+              <img src="/bg.jpeg" alt="VOGUE Store" className="w-full h-full object-cover" />
+            </div>
+
+            <div>
+              <h2 className="text-5xl font-bold text-gray-900 mb-6">Send a Message</h2>
+              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                Have a question or need personalized styling advice? Fill out the form and our team will get back to you shortly.
+              </p>
+
               <form className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition"
-                    placeholder="Your name"
-                  />
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-semibold text-gray-900 mb-2">Name</label>
+                    <input type="text" id="name" className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none transition" placeholder="Your name" />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-2">Email</label>
+                    <input type="email" id="email" className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none transition" placeholder="your@email.com" />
+                  </div>
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition"
-                    placeholder="your@email.com"
-                  />
+                  <label htmlFor="subject" className="block text-sm font-semibold text-gray-900 mb-2">Subject</label>
+                  <input type="text" id="subject" className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none transition" placeholder="How can we help?" />
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition"
-                    placeholder="How can we help?"
-                  />
+                  <label htmlFor="message" className="block text-sm font-semibold text-gray-900 mb-2">Message</label>
+                  <textarea id="message" rows={5} className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none transition resize-none" placeholder="Tell us more..." />
                 </div>
 
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition resize-none"
-                    placeholder="Tell us more about your inquiry..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-full font-medium transition"
-                >
+                <button type="submit" className="w-full bg-gray-900 hover:bg-gray-800 text-white py-4 rounded-xl font-semibold text-lg transition shadow-lg hover:shadow-xl">
                   Send Message
                 </button>
               </form>
             </div>
+          </div>
+        </div>
 
-            {/* Contact Information */}
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">Other ways to reach us</h2>
-                <div className="space-y-6">
-                  {/* Email */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <svg className="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                      <p className="text-gray-600">hello@vogue.fashion</p>
-                      <p className="text-gray-600">support@vogue.fashion</p>
-                    </div>
+        <div className="bg-gradient-to-b from-gray-50 to-white py-24">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-5xl font-bold text-gray-900 mb-6">Visit Our Flagship</h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                Experience the full VOGUE collection in our beautifully curated space.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-12">
+              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">Store Hours</h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center pb-4 border-b border-gray-200">
+                    <span className="text-gray-700 font-medium">Monday - Friday</span>
+                    <span className="text-gray-900 font-semibold">10:00 AM - 8:00 PM</span>
                   </div>
-
-                  {/* Phone */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
-                      <p className="text-gray-600">+1 (555) 123-4567</p>
-                      <p className="text-sm text-gray-500">Mon-Sun 9am-9pm EST</p>
-                    </div>
+                  <div className="flex justify-between items-center pb-4 border-b border-gray-200">
+                    <span className="text-gray-700 font-medium">Saturday</span>
+                    <span className="text-gray-900 font-semibold">10:00 AM - 9:00 PM</span>
                   </div>
-
-                  {/* Office */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <svg className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 mb-1">Flagship Store</h3>
-                      <p className="text-gray-600">456 Fashion Avenue</p>
-                      <p className="text-gray-600">New York, NY 10018</p>
-                    </div>
+                  <div className="flex justify-between items-center pb-4 border-b border-gray-200">
+                    <span className="text-gray-700 font-medium">Sunday</span>
+                    <span className="text-gray-900 font-semibold">11:00 AM - 6:00 PM</span>
                   </div>
-
-                  {/* Social Media */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <svg className="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 mb-2">Social Media</h3>
-                      <div className="flex gap-3">
-                        <a href="#" className="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition">
-                          <svg className="w-4 h-4 text-gray-700" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                          </svg>
-                        </a>
-                        <a href="#" className="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition">
-                          <svg className="w-4 h-4 text-gray-700" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                          </svg>
-                        </a>
-                        <a href="#" className="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition">
-                          <svg className="w-4 h-4 text-gray-700" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                          </svg>
-                        </a>
-                      </div>
-                    </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-700 font-medium">Holidays</span>
+                    <span className="text-gray-900 font-semibold">Varies</span>
                   </div>
                 </div>
               </div>
 
-              {/* FAQ Link */}
-              <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white">
-                <h3 className="text-xl font-bold mb-2">Looking for styling advice?</h3>
-                <p className="mb-4 text-orange-100">Book a complimentary consultation with our fashion experts.</p>
-                <button className="bg-white hover:bg-gray-100 text-orange-600 px-6 py-2 rounded-full font-medium transition">
-                  Book Now
-                </button>
+              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">Available Services</h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-gray-900">Personal Styling</p>
+                      <p className="text-sm text-gray-600">One-on-one consultation with expert stylists</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-gray-900">Tailoring Services</p>
+                      <p className="text-sm text-gray-600">Professional alterations and custom fitting</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-gray-900">VIP Shopping Experience</p>
+                      <p className="text-sm text-gray-600">Private appointments after hours</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <div>
+                      <p className="font-semibold text-gray-900">Gift Wrapping</p>
+                      <p className="text-sm text-gray-600">Complimentary luxury packaging</p>
+                    </div>
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-4xl mx-auto px-4 py-24">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">Common Questions</h2>
+            <p className="text-xl text-gray-600">Quick answers to help you get started.</p>
+          </div>
+
+          <div className="space-y-4">
+            <details className="group bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+              <summary className="cursor-pointer font-semibold text-lg text-gray-900 flex items-center justify-between">
+                What are your shipping options?
+                <svg className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <p className="mt-4 text-gray-600 leading-relaxed">
+                We offer standard (5-7 days), express (2-3 days), and overnight shipping. All orders over $200 receive complimentary standard shipping.
+              </p>
+            </details>
+
+            <details className="group bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+              <summary className="cursor-pointer font-semibold text-lg text-gray-900 flex items-center justify-between">
+                Do you offer gift cards?
+                <svg className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <p className="mt-4 text-gray-600 leading-relaxed">
+                Yes! Digital and physical gift cards are available in any denomination from $25 to $1,000.
+              </p>
+            </details>
+
+            <details className="group bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+              <summary className="cursor-pointer font-semibold text-lg text-gray-900 flex items-center justify-between">
+                How do I book a styling appointment?
+                <svg className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <p className="mt-4 text-gray-600 leading-relaxed">
+                Call us at +1 (555) VOGUE-01 or email hello@vogue.fashion to schedule a complimentary consultation with one of our styling experts.
+              </p>
+            </details>
+
+            <details className="group bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+              <summary className="cursor-pointer font-semibold text-lg text-gray-900 flex items-center justify-between">
+                What is your return policy?
+                <svg className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <p className="mt-4 text-gray-600 leading-relaxed">
+                We accept returns within 30 days of purchase. Items must be unworn, unwashed, and have all original tags attached.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <div className="bg-gradient-to-r from-orange-500 to-pink-600 py-24">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <h2 className="text-5xl font-bold text-white mb-6">Ready to Elevate Your Style?</h2>
+            <p className="text-xl text-white/90 mb-8 leading-relaxed">
+              Book a complimentary styling session or visit our flagship store to explore the full collection.
+            </p>
+            <div className="flex items-center justify-center gap-4">
+              <button className="bg-white text-orange-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition shadow-lg">
+                Book Appointment
+              </button>
+              <Link href="/shop" className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/10 transition">
+                Shop Collection
+              </Link>
             </div>
           </div>
         </div>

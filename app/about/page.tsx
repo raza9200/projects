@@ -1,6 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 
-export default function Careers() {
+export default function About() {
   return (
     <div className="relative min-h-screen">
       {/* Navigation */}
@@ -23,194 +24,230 @@ export default function Careers() {
       </nav>
 
       {/* Content */}
-      <main className="relative min-h-screen px-4 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-6xl mx-auto pt-32 pb-20">
-          <div className="text-center mb-16">
-            <h1 className="text-6xl font-bold text-gray-900 mb-6">
-              Our Story
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              At VOGUE, we believe fashion is more than clothing—it's an expression of individuality and confidence.
-            </p>
+      <main className="relative min-h-screen bg-white">
+        {/* Hero Section */}
+        <div className="relative h-[70vh] overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
+          <img 
+            src="/bg.jpeg" 
+            alt="VOGUE Story"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 z-20 flex items-center justify-center px-4">
+            <div className="text-center text-white max-w-4xl">
+              <h1 className="text-7xl font-bold mb-6 tracking-tight">
+                Redefining Elegance
+              </h1>
+              <p className="text-2xl font-light leading-relaxed">
+                Since 1987, we've been crafting timeless fashion that celebrates individuality and sophistication.
+              </p>
+            </div>
           </div>
+        </div>
 
-          {/* Benefits */}
-          <div className="mb-20">
-            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">Why Choose VOGUE?</h2>
+        {/* Story Section */}
+        <div className="max-w-7xl mx-auto px-4 py-24">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-5xl font-bold text-gray-900 mb-6">Our Legacy</h2>
+              <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
+                <p>
+                  Founded in the heart of Milan, VOGUE emerged from a passion for exceptional craftsmanship and 
+                  timeless design. What began as a small atelier has evolved into a global symbol of refined elegance.
+                </p>
+                <p>
+                  Every piece in our collection tells a story—of artisans who pour their expertise into every stitch, 
+                  of materials sourced from the finest mills across Europe, and of a commitment to sustainability 
+                  that honors both people and planet.
+                </p>
+                <p>
+                  We believe true style transcends trends. It's about confidence, authenticity, and the quiet power 
+                  of wearing something crafted with intention.
+                </p>
+              </div>
+            </div>
+            <div className="relative h-[600px] rounded-2xl overflow-hidden shadow-2xl">
+              <img 
+                src="/bg.jpeg" 
+                alt="VOGUE Atelier"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Values Section */}
+        <div className="bg-gradient-to-b from-gray-50 to-white py-24">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-5xl font-bold text-gray-900 mb-6">Our Values</h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                These principles guide everything we do, from design to delivery.
+              </p>
+            </div>
+
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              {/* Value 1 */}
+              <div className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Quality Craftsmanship</h3>
-                <p className="text-gray-600">Every piece is made with attention to detail and premium materials</p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">Craftsmanship</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Every garment is a masterpiece, meticulously crafted by skilled artisans using techniques 
+                  perfected over generations.
+                </p>
               </div>
 
-              <div className="text-center">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {/* Value 2 */}
+              <div className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Sustainable Fashion</h3>
-                <p className="text-gray-600">Committed to eco-friendly practices and ethical production</p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">Sustainability</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  We're committed to responsible fashion—using organic materials, ethical production, 
+                  and carbon-neutral shipping.
+                </p>
               </div>
 
-              <div className="text-center">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              {/* Value 3 */}
+              <div className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Timeless Design</h3>
-                <p className="text-gray-600">Classic pieces that transcend trends and seasons</p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Fast Delivery</h3>
-                <p className="text-gray-600">Express shipping worldwide with hassle-free returns</p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Personal Styling</h3>
-                <p className="text-gray-600">Complimentary styling advice from our fashion experts</p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Community</h3>
-                <p className="text-gray-600">Join thousands of fashion lovers worldwide</p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">Innovation</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  While honoring tradition, we embrace innovation—from smart fabrics to digital design 
+                  experiences that elevate fashion.
+                </p>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Open Positions */}
-          <div>
-            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">Featured Brands</h2>
-            <div className="space-y-4 max-w-4xl mx-auto">
-              {/* Brand 1 */}
-              <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition border border-gray-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Italian Heritage Collection</h3>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        Made in Italy
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Est. 1987
-                      </span>
-                    </div>
-                  </div>
-                  <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full text-sm transition">
-                    Explore
-                  </button>
-                </div>
+        {/* Stats Section */}
+        <div className="bg-gradient-to-r from-gray-900 to-gray-800 py-20">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="grid md:grid-cols-4 gap-8 text-center">
+              <div className="group">
+                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">35+</div>
+                <div className="text-gray-300 text-lg">Years of Excellence</div>
               </div>
+              <div className="group">
+                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">500K+</div>
+                <div className="text-gray-300 text-lg">Happy Customers</div>
+              </div>
+              <div className="group">
+                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">120+</div>
+                <div className="text-gray-300 text-lg">Countries Worldwide</div>
+              </div>
+              <div className="group">
+                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">98%</div>
+                <div className="text-gray-300 text-lg">Satisfaction Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-              {/* Brand 2 */}
-              <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition border border-gray-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Parisian Elegance</h3>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        Made in France
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Est. 1952
-                      </span>
-                    </div>
-                  </div>
-                  <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full text-sm transition">
-                    Explore
-                  </button>
-                </div>
-              </div>
+        {/* Team Section */}
+        <div className="max-w-7xl mx-auto px-4 py-24">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">The Artisans</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Meet the talented individuals who bring VOGUE's vision to life.
+            </p>
+          </div>
 
-              {/* Brand 3 */}
-              <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition border border-gray-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Scandinavian Minimalism</h3>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        Made in Sweden
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Est. 2005
-                      </span>
-                    </div>
-                  </div>
-                  <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full text-sm transition">
-                    Explore
-                  </button>
-                </div>
+          <div className="grid md:grid-cols-4 gap-8">
+            {/* Team Member 1 */}
+            <div className="group">
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <img 
+                  src="/bg.jpeg" 
+                  alt="Team Member"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
               </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-1">Isabella Romano</h3>
+              <p className="text-gray-600 mb-2">Creative Director</p>
+              <p className="text-sm text-gray-500">20+ years of haute couture</p>
+            </div>
 
-              {/* Brand 4 */}
-              <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition border border-gray-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">British Classics</h3>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        Made in UK
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        Est. 1972
-                      </span>
-                    </div>
-                  </div>
-                  <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full text-sm transition">
-                    Explore
-                  </button>
-                </div>
+            {/* Team Member 2 */}
+            <div className="group">
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <img 
+                  src="/bg.jpeg" 
+                  alt="Team Member"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
               </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-1">Marcus Chen</h3>
+              <p className="text-gray-600 mb-2">Head of Design</p>
+              <p className="text-sm text-gray-500">Former Dior designer</p>
+            </div>
+
+            {/* Team Member 3 */}
+            <div className="group">
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <img 
+                  src="/bg.jpeg" 
+                  alt="Team Member"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-1">Sophie Laurent</h3>
+              <p className="text-gray-600 mb-2">Master Tailor</p>
+              <p className="text-sm text-gray-500">Parisian atelier trained</p>
+            </div>
+
+            {/* Team Member 4 */}
+            <div className="group">
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <img 
+                  src="/bg.jpeg" 
+                  alt="Team Member"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-1">James Morrison</h3>
+              <p className="text-gray-600 mb-2">Sustainability Lead</p>
+              <p className="text-sm text-gray-500">Environmental advocate</p>
+            </div>
+          </div>
+        </div>
+
+        {/* CTA Section */}
+        <div className="bg-gradient-to-r from-orange-500 to-pink-600 py-24">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <h2 className="text-5xl font-bold text-white mb-6">Join Our Story</h2>
+            <p className="text-xl text-white/90 mb-8 leading-relaxed">
+              Experience fashion that's crafted with passion, designed with purpose, and made to last a lifetime.
+            </p>
+            <div className="flex items-center justify-center gap-4">
+              <Link 
+                href="/shop"
+                className="bg-white text-orange-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition shadow-lg"
+              >
+                Explore Collection
+              </Link>
+              <Link 
+                href="/contact"
+                className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/10 transition"
+              >
+                Get in Touch
+              </Link>
             </div>
           </div>
         </div>

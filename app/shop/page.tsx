@@ -1,9 +1,125 @@
-import Link from "next/link";
+"use client";
 
-export default function Pricing() {
+import Link from "next/link";
+import { useState } from "react";
+
+export default function Shop() {
+  const [sortBy, setSortBy] = useState("featured");
+  const [priceRange, setPriceRange] = useState("all");
+
+  const products = [
+    {
+      id: 1,
+      name: "Classic White Shirt",
+      price: 89,
+      originalPrice: 120,
+      category: "Tops",
+      image: "/bg.jpeg",
+      rating: 4.5,
+      reviews: 128,
+      inStock: true,
+      sale: true
+    },
+    {
+      id: 2,
+      name: "Slim Fit Chinos",
+      price: 129,
+      category: "Bottoms",
+      image: "/bg.jpeg",
+      rating: 4.8,
+      reviews: 95,
+      inStock: true,
+      sale: false
+    },
+    {
+      id: 3,
+      name: "Wool Overcoat",
+      price: 449,
+      originalPrice: 599,
+      category: "Outerwear",
+      image: "/bg.jpeg",
+      rating: 4.9,
+      reviews: 203,
+      inStock: true,
+      sale: true
+    },
+    {
+      id: 4,
+      name: "Silk Scarf",
+      price: 79,
+      category: "Accessories",
+      image: "/bg.jpeg",
+      rating: 4.6,
+      reviews: 64,
+      inStock: true,
+      sale: false
+    },
+    {
+      id: 5,
+      name: "Leather Ankle Boots",
+      price: 289,
+      originalPrice: 350,
+      category: "Footwear",
+      image: "/bg.jpeg",
+      rating: 4.7,
+      reviews: 156,
+      inStock: false,
+      sale: true
+    },
+    {
+      id: 6,
+      name: "Cashmere Sweater",
+      price: 219,
+      category: "Tops",
+      image: "/bg.jpeg",
+      rating: 4.9,
+      reviews: 187,
+      inStock: true,
+      sale: false
+    },
+    {
+      id: 7,
+      name: "Tailored Blazer",
+      price: 389,
+      category: "Outerwear",
+      image: "/bg.jpeg",
+      rating: 4.8,
+      reviews: 142,
+      inStock: true,
+      sale: false
+    },
+    {
+      id: 8,
+      name: "Cotton T-Shirt",
+      price: 45,
+      originalPrice: 65,
+      category: "Tops",
+      image: "/bg.jpeg",
+      rating: 4.3,
+      reviews: 289,
+      inStock: true,
+      sale: true
+    }
+  ];
+
+  const filteredProducts = products
+    .filter((product) => {
+      if (priceRange === "all") return true;
+      if (priceRange === "under100") return product.price < 100;
+      if (priceRange === "100to200") return product.price >= 100 && product.price < 200;
+      if (priceRange === "200to400") return product.price >= 200 && product.price < 400;
+      if (priceRange === "over400") return product.price >= 400;
+      return true;
+    })
+    .sort((a, b) => {
+      if (sortBy === "price-asc") return a.price - b.price;
+      if (sortBy === "price-desc") return b.price - a.price;
+      if (sortBy === "rating") return b.rating - a.rating;
+      return 0;
+    });
+
   return (
-    <div className="relative min-h-screen">
-      {/* Navigation */}
+    <div className="relative min-h-screen bg-gray-50">
       <nav className="fixed top-8 left-1/2 -translate-x-1/2 z-50">
         <div className="bg-white rounded-full shadow-lg px-6 py-3 flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2">
@@ -22,146 +138,123 @@ export default function Pricing() {
         </div>
       </nav>
 
-      {/* Content */}
-      <main className="relative min-h-screen flex flex-col items-center justify-center px-4 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto pt-32 pb-20">
-          <h1 className="text-6xl font-bold text-gray-900 text-center mb-6">
-            Featured Products
-          </h1>
-          <p className="text-xl text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-            Curated pieces that define timeless elegance and modern style.
-          </p>
+      <div className="relative h-[70vh] overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
+        <img src="/bg.jpeg" alt="Shop VOGUE" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 z-20 flex items-center justify-center px-4">
+          <div className="text-center text-white max-w-4xl">
+            <h1 className="text-7xl font-bold mb-6 tracking-tight">Shop Collection</h1>
+            <p className="text-2xl font-light leading-relaxed">
+              Discover timeless pieces crafted with excellence
+            </p>
+          </div>
+        </div>
+      </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* Product 1 */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition border border-gray-200">
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Cashmere Coat</h3>
-              <p className="text-gray-600 mb-6">Luxury winter essential</p>
-              <div className="mb-8">
-                <span className="text-5xl font-bold text-gray-900">$299</span>
-              </div>
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">100% Cashmere</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">Italian craftsmanship</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">Multiple colors</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">Free shipping</span>
-                </li>
-              </ul>
-              <button className="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 py-3 rounded-full font-medium transition">
-                Add to Cart
-              </button>
+      <main className="px-4 py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+
+          <div className="flex items-center justify-between mb-8 bg-white rounded-xl p-6 shadow-sm">
+            <div className="flex items-center gap-4">
+              <label className="text-sm font-semibold text-gray-700">Price Range:</label>
+              <select
+                value={priceRange}
+                onChange={(e) => setPriceRange(e.target.value)}
+                className="px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gray-900 outline-none"
+              >
+                <option value="all">All Prices</option>
+                <option value="under100">Under $100</option>
+                <option value="100to200">$100 - $200</option>
+                <option value="200to400">$200 - $400</option>
+                <option value="over400">Over $400</option>
+              </select>
             </div>
 
-            {/* Product 2 */}
-            <div className="bg-gradient-to-b from-orange-500 to-orange-600 rounded-2xl p-8 shadow-lg hover:shadow-xl transition relative">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-1 rounded-full text-sm">
-                Best Seller
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-2">Silk Dress</h3>
-              <p className="text-orange-100 mb-6">Evening elegance</p>
-              <div className="mb-8">
-                <span className="text-5xl font-bold text-white">$189</span>
-              </div>
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white">Pure silk fabric</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white">Handmade details</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white">Sizes XS-XL</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white">Express delivery</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white">Gift packaging</span>
-                </li>
-              </ul>
-              <button className="w-full bg-white hover:bg-gray-100 text-orange-600 py-3 rounded-full font-medium transition">
-                Add to Cart
-              </button>
-            </div>
-
-            {/* Product 3 */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition border border-gray-200">
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Leather Bag</h3>
-              <p className="text-gray-600 mb-6">Timeless accessory</p>
-              <div className="mb-8">
-                <span className="text-5xl font-bold text-gray-900">$249</span>
-              </div>
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">Genuine leather</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">Artisan crafted</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">Lifetime warranty</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">Multiple pockets</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-gray-700">Complimentary care kit</span>
-                </li>
-              </ul>
-              <button className="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-full font-medium transition">
-                Add to Cart
-              </button>
+            <div className="flex items-center gap-4">
+              <label className="text-sm font-semibold text-gray-700">Sort By:</label>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gray-900 outline-none"
+              >
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
             </div>
           </div>
+
+          <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {filteredProducts.map((product) => (
+              <div key={product.id} className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                <div className="relative aspect-square overflow-hidden">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  {product.sale && (
+                    <span className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                      SALE
+                    </span>
+                  )}
+                  {!product.inStock && (
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                      <span className="bg-white text-gray-900 px-4 py-2 rounded-full font-semibold text-sm">
+                        Out of Stock
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-6">
+                  <p className="text-xs text-gray-500 uppercase tracking-wide mb-2">{product.category}</p>
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">{product.name}</h3>
+
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="flex items-center">
+                      {[...Array(5)].map((_, i) => (
+                        <svg
+                          key={i}
+                          className={`w-4 h-4 ${i < Math.floor(product.rating) ? "text-yellow-400" : "text-gray-300"}`}
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                    <span className="text-xs text-gray-500">({product.reviews})</span>
+                  </div>
+
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className="text-2xl font-bold text-gray-900">${product.price}</span>
+                    {product.originalPrice && (
+                      <span className="text-sm text-gray-400 line-through">${product.originalPrice}</span>
+                    )}
+                  </div>
+
+                  <button
+                    disabled={!product.inStock}
+                    className={`w-full py-3 rounded-lg font-semibold transition ${
+                      product.inStock
+                        ? "bg-gray-900 text-white hover:bg-gray-800"
+                        : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    }`}
+                  >
+                    {product.inStock ? "Add to Cart" : "Out of Stock"}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {filteredProducts.length === 0 && (
+            <div className="text-center py-16">
+              <p className="text-xl text-gray-500">No products found in this price range.</p>
+            </div>
+          )}
         </div>
       </main>
     </div>

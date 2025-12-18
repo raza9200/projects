@@ -1,9 +1,118 @@
-import Link from "next/link";
+"use client";
 
-export default function Usecases() {
+import Link from "next/link";
+import { useState } from "react";
+
+export default function Collections() {
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const products = [
+    {
+      id: 1,
+      name: "Cashmere Sweater",
+      price: "$189",
+      category: "Winter Essentials",
+      color: "Charcoal Gray",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 2,
+      name: "Silk Blouse",
+      price: "$129",
+      category: "Spring Romance",
+      color: "Ivory",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 3,
+      name: "Wool Blazer",
+      price: "$349",
+      category: "Business Elegance",
+      color: "Navy Blue",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 4,
+      name: "Linen Pants",
+      price: "$159",
+      category: "Casual Comfort",
+      color: "Beige",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 5,
+      name: "Evening Gown",
+      price: "$499",
+      category: "Evening Glamour",
+      color: "Burgundy",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 6,
+      name: "Cotton Dress",
+      price: "$119",
+      category: "Summer Breeze",
+      color: "Sky Blue",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 7,
+      name: "Leather Jacket",
+      price: "$429",
+      category: "Winter Essentials",
+      color: "Black",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 8,
+      name: "Trench Coat",
+      price: "$389",
+      category: "Spring Romance",
+      color: "Camel",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 9,
+      name: "Pencil Skirt",
+      price: "$139",
+      category: "Business Elegance",
+      color: "Charcoal",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 10,
+      name: "Denim Jeans",
+      price: "$98",
+      category: "Casual Comfort",
+      color: "Dark Wash",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 11,
+      name: "Sequin Top",
+      price: "$219",
+      category: "Evening Glamour",
+      color: "Gold",
+      image: "/bg.jpeg"
+    },
+    {
+      id: 12,
+      name: "Maxi Dress",
+      price: "$169",
+      category: "Summer Breeze",
+      color: "Floral Print",
+      image: "/bg.jpeg"
+    }
+  ];
+
+  const categories = ["All", "Winter Essentials", "Spring Romance", "Business Elegance", "Casual Comfort", "Evening Glamour", "Summer Breeze"];
+
+  const filteredProducts = activeFilter === "All" 
+    ? products 
+    : products.filter(product => product.category === activeFilter);
+
   return (
     <div className="relative min-h-screen">
-      {/* Navigation */}
       <nav className="fixed top-8 left-1/2 -translate-x-1/2 z-50">
         <div className="bg-white rounded-full shadow-lg px-6 py-3 flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2">
@@ -22,94 +131,82 @@ export default function Usecases() {
         </div>
       </nav>
 
+      <div className="relative h-[70vh] overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
+        <img src="/bg.jpeg" alt="VOGUE Collections" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 z-20 flex items-center justify-center px-4">
+          <div className="text-center text-white max-w-4xl">
+            <h1 className="text-7xl font-bold mb-6 tracking-tight">Explore Collections</h1>
+            <p className="text-2xl font-light leading-relaxed">
+              Discover our curated collections designed to elevate your style
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Content */}
-      <main className="relative min-h-screen flex flex-col items-center justify-center px-4 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-6xl mx-auto pt-32 pb-20">
-          <h1 className="text-6xl font-bold text-gray-900 text-center mb-6">
-            Our Collections
-          </h1>
-          <p className="text-xl text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-            Discover curated collections designed for every occasion and season.
-          </p>
+      <main className="relative min-h-screen px-4 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto pt-16 pb-20">
+          {/* Header */}
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Our Collections
+            </h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Explore our curated catalog of timeless pieces designed for every occasion.
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Collection 1 */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Winter Essentials</h3>
-              <p className="text-gray-600">
-                Cozy knits, elegant coats, and warm layers perfect for the cold season.
-              </p>
-            </div>
+          {/* Filter Tags */}
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setActiveFilter(category)}
+                className={`px-6 py-2 rounded-full text-sm transition ${
+                  activeFilter === category
+                    ? "bg-gray-900 text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
 
-            {/* Collection 2 */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
+          {/* Product Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredProducts.map((product) => (
+              <div key={product.id} className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition">
+                {/* Product Image */}
+                <div className="relative aspect-[3/4] bg-gray-200 overflow-hidden">
+                  <img 
+                    src={product.image} 
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
+                  <button className="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-gray-100">
+                    <svg className="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+                </div>
+                
+                {/* Product Info */}
+                <div className="p-4">
+                  <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">{product.category}</p>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-1">{product.name}</h3>
+                  <p className="text-sm text-gray-600 mb-3">{product.color}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xl font-bold text-gray-900">{product.price}</span>
+                    <button className="bg-gray-900 text-white px-4 py-2 rounded-full text-sm hover:bg-gray-800 transition">
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Spring Romance</h3>
-              <p className="text-gray-600">
-                Flowy dresses, pastel hues, and lightweight fabrics for warmer days.
-              </p>
-            </div>
-
-            {/* Collection 3 */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Business Elegance</h3>
-              <p className="text-gray-600">
-                Tailored pieces and sophisticated styles for the modern professional.
-              </p>
-            </div>
-
-            {/* Collection 4 */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Casual Comfort</h3>
-              <p className="text-gray-600">
-                Everyday essentials that combine comfort with effortless style.
-              </p>
-            </div>
-
-            {/* Collection 5 */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Evening Glamour</h3>
-              <p className="text-gray-600">
-                Stunning pieces for special occasions and unforgettable nights.
-              </p>
-            </div>
-
-            {/* Collection 6 */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition">
-              <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Summer Breeze</h3>
-              <p className="text-gray-600">
-                Light, airy fabrics and vibrant colors for sunny adventures.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </main>
