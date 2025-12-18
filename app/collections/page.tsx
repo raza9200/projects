@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import Footer from "../components/Footer";
+import Toast from "../components/Toast";
 import { useCart } from "../context/CartContext";
 
 export default function Collections() {
   const { cartCount, addToCart } = useCart();
   const [activeFilter, setActiveFilter] = useState("All");
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState("");
 
   const products = [
     {
@@ -213,6 +216,8 @@ export default function Collections() {
                           color: product.color,
                           image: product.image
                         });
+                        setToastMessage(`${product.name} added to cart!`);
+                        setShowToast(true);
                       }}
                       className="bg-gray-900 text-white px-4 py-2 rounded-full text-sm hover:bg-gray-800 transition"
                     >
@@ -226,6 +231,7 @@ export default function Collections() {
         </div>
       </main>
 
+      <Toast message={toastMessage} show={showToast} onClose={() => setShowToast(false)} />
       <Footer />
     </div>
   );

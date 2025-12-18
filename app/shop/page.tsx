@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import Footer from "../components/Footer";
+import Toast from "../components/Toast";
 import { useCart } from "../context/CartContext";
 
 export default function Shop() {
   const { cartCount, addToCart } = useCart();
   const [sortBy, setSortBy] = useState("featured");
   const [priceRange, setPriceRange] = useState("all");
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState("");
 
   const products = [
     {
@@ -250,6 +253,8 @@ export default function Shop() {
                           color: product.category,
                           image: product.image
                         });
+                        setToastMessage(`${product.name} added to cart!`);
+                        setShowToast(true);
                       }
                     }}
                     className={`w-full py-3 rounded-lg font-semibold transition ${
@@ -273,6 +278,7 @@ export default function Shop() {
         </div>
       </main>
 
+      <Toast message={toastMessage} show={showToast} onClose={() => setShowToast(false)} />
       <Footer />
     </div>
   );
