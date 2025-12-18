@@ -266,7 +266,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="bg-gradient-to-r from-orange-500 to-pink-600 py-24">
+        {/* <div className="bg-gradient-to-r from-orange-500 to-pink-600 py-24">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-5xl font-bold text-white mb-6">Ready to Elevate Your Style?</h2>
             <p className="text-xl text-white/90 mb-8 leading-relaxed">
@@ -281,7 +281,7 @@ export default function Contact() {
               </Link>
             </div>
           </div>
-        </div>
+        </div> */}
       </main>
 
       <Footer />
