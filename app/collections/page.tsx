@@ -126,9 +126,9 @@ export default function Collections() {
             <Link href="/about" className="text-gray-700 hover:text-gray-900">About</Link>
             <Link href="/contact" className="text-gray-700 hover:text-gray-900">Contact</Link>
           </div>
-          <button className="bg-gray-900 text-white px-6 py-2 rounded-full text-sm hover:bg-gray-800 transition">
+          <Link href="/cart" className="bg-gray-900 text-white px-6 py-2 rounded-full text-sm hover:bg-gray-800 transition">
             Cart
-          </button>
+          </Link>
         </div>
       </nav>
 
