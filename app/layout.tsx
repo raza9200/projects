@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Haven - Design with ease",
-  description: "Design smarter with AI that understands you. So you can take a breath.",
+  title: "VOGUE - Timeless Fashion",
+  description: "Elevate your wardrobe with timeless pieces. Fashion that speaks for itself.",
 };
 
 export default function RootLayout({

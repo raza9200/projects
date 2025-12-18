@@ -7,20 +7,17 @@ export default function Contact() {
       <nav className="fixed top-8 left-1/2 -translate-x-1/2 z-50">
         <div className="bg-white rounded-full shadow-lg px-6 py-3 flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center">
-              <div className="w-3 h-3 bg-white rounded-full" />
-            </div>
-            <span className="font-semibold text-gray-900">Haven</span>
+            <span className="font-bold text-gray-900 text-xl tracking-tight">VOGUE</span>
           </Link>
           <div className="flex items-center gap-6 text-sm">
             <Link href="/" className="text-gray-700 hover:text-gray-900">Home</Link>
-            <Link href="/usecases" className="text-gray-700 hover:text-gray-900">Usecases</Link>
-            <Link href="/pricing" className="text-gray-700 hover:text-gray-900">Pricing</Link>
-            <Link href="/careers" className="text-gray-700 hover:text-gray-900">Careers</Link>
+            <Link href="/collections" className="text-gray-700 hover:text-gray-900">Collections</Link>
+            <Link href="/shop" className="text-gray-700 hover:text-gray-900">Shop</Link>
+            <Link href="/about" className="text-gray-700 hover:text-gray-900">About</Link>
             <Link href="/contact" className="text-gray-900 font-medium">Contact</Link>
           </div>
           <button className="bg-gray-900 text-white px-6 py-2 rounded-full text-sm hover:bg-gray-800 transition">
-            Login
+            Cart
           </button>
         </div>
       </nav>
@@ -33,7 +30,7 @@ export default function Contact() {
               Get in Touch
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Have a question or want to learn more? We'd love to hear from you.
+              Have questions about our products or need styling advice? We're here to help.
             </p>
           </div>
 
@@ -117,8 +114,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                      <p className="text-gray-600">hello@haven.design</p>
-                      <p className="text-gray-600">support@haven.design</p>
+                      <p className="text-gray-600">hello@vogue.fashion</p>
+                      <p className="text-gray-600">support@vogue.fashion</p>
                     </div>
                   </div>
 
@@ -132,7 +129,7 @@ export default function Contact() {
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
                       <p className="text-gray-600">+1 (555) 123-4567</p>
-                      <p className="text-sm text-gray-500">Mon-Fri 9am-6pm PST</p>
+                      <p className="text-sm text-gray-500">Mon-Sun 9am-9pm EST</p>
                     </div>
                   </div>
 
@@ -145,9 +142,9 @@ export default function Contact() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-gray-900 mb-1">Office</h3>
-                      <p className="text-gray-600">123 Design Street</p>
-                      <p className="text-gray-600">San Francisco, CA 94102</p>
+                      <h3 className="font-semibold text-gray-900 mb-1">Flagship Store</h3>
+                      <p className="text-gray-600">456 Fashion Avenue</p>
+                      <p className="text-gray-600">New York, NY 10018</p>
                     </div>
                   </div>
 
@@ -184,10 +181,10 @@ export default function Contact() {
 
               {/* FAQ Link */}
               <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white">
-                <h3 className="text-xl font-bold mb-2">Looking for answers?</h3>
-                <p className="mb-4 text-orange-100">Check out our FAQ section for quick answers to common questions.</p>
+                <h3 className="text-xl font-bold mb-2">Looking for styling advice?</h3>
+                <p className="mb-4 text-orange-100">Book a complimentary consultation with our fashion experts.</p>
                 <button className="bg-white hover:bg-gray-100 text-orange-600 px-6 py-2 rounded-full font-medium transition">
-                  Visit FAQ
+                  Book Now
                 </button>
               </div>
             </div>
