@@ -117,9 +117,21 @@ export default function Checkout() {
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto px-4 pt-32 pb-16">
+      <div className="relative h-[70vh] overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
+        <img src="/bg.jpeg" alt="Checkout" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 z-20 flex items-center justify-center px-4">
+          <div className="text-center text-white max-w-4xl">
+            <h1 className="text-7xl font-bold mb-6 tracking-tight">Checkout</h1>
+            <p className="text-2xl font-light leading-relaxed">
+              Complete your order and elevate your style
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <main className="max-w-7xl mx-auto px-4 py-16">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Checkout</h1>
           <div className="flex items-center gap-2 text-sm text-gray-600">
             <Link href="/cart" className="hover:text-gray-900">Cart</Link>
             <span>→</span>
