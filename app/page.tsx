@@ -29,7 +29,12 @@ export default function Home() {
       <main className="relative min-h-screen flex flex-col items-center justify-center px-4">
         {/* Background Image */}
         <div className="absolute inset-0 -z-10">
-          <div className="w-full h-full bg-gradient-to-b from-gray-300 via-orange-100 to-green-200" />
+          <img 
+            src="/bg.jpeg" 
+            alt="Background" 
+            className="w-full h-full object-cover blur-sm"
+          />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
 
         {/* Badge */}
@@ -38,15 +43,15 @@ export default function Home() {
         </div>
 
         {/* Main Heading */}
-        <h1 className="text-7xl font-bold text-gray-900 text-center mb-6 max-w-4xl leading-tight">
+        <h1 className="text-7xl font-bold text-white text-center mb-6 max-w-4xl leading-tight">
           Design with ease.
         </h1>
 
         {/* Subheading */}
-        <p className="text-xl text-gray-700 text-center mb-4 max-w-2xl">
+        <p className="text-xl text-white text-center mb-4 max-w-2xl">
           Design smarter with AI that understands you.
         </p>
-        <p className="text-xl text-gray-700 text-center mb-12 max-w-2xl">
+        <p className="text-xl text-white text-center mb-12 max-w-2xl">
           So you can take a breath.
         </p>
 
@@ -58,7 +63,7 @@ export default function Home() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
-          <button className="text-gray-900 px-6 py-3 rounded-full font-medium hover:bg-white/50 transition">
+          <button className="text-white px-6 py-3 rounded-full font-medium hover:bg-white/20 transition">
             Watch Demo
           </button>
         </div>
@@ -66,7 +71,7 @@ export default function Home() {
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
           <div className="flex flex-col items-center gap-2">
-            <span className="text-xs text-gray-600 uppercase tracking-wider">SCROLL ↓</span>
+            <span className="text-xs text-white uppercase tracking-wider">SCROLL ↓</span>
           </div>
         </div>
       </main>
