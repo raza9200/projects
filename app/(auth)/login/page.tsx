@@ -14,8 +14,9 @@ export default function Login() {
   });
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     // Simple validation
@@ -25,13 +26,43 @@ export default function Login() {
       return;
     }
 
-    // Simulate login (in real app, this would call an API)
-    setToastMessage("Login successful!");
-    setShowToast(true);
-    
-    setTimeout(() => {
-      router.push("/");
-    }, 1500);
+    setIsLoading(true);
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        if (data.requiresVerification) {
+          setToastMessage("Please verify your email first");
+          setShowToast(true);
+          setTimeout(() => {
+            router.push(`/verify-email?email=${encodeURIComponent(formData.email)}`);
+          }, 1500);
+          return;
+        }
+        throw new Error(data.error || 'Login failed');
+      }
+
+      setToastMessage("Login successful!");
+      setShowToast(true);
+      
+      setTimeout(() => {
+        router.push("/");
+      }, 1500);
+    } catch (error: any) {
+      setToastMessage(error.message || "Login failed. Please try again.");
+      setShowToast(true);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -107,9 +138,10 @@ export default function Login() {
 
             <button
               type="submit"
-              className="w-full bg-black text-white py-3.5 rounded-full font-medium hover:bg-gray-800 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer"
+              disabled={isLoading}
+              className="w-full bg-black text-white py-3.5 rounded-full font-medium hover:bg-gray-800 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
-              Sign in
+              {isLoading ? "Signing in..." : "Sign in"}
             </button>
 
             <div className="relative my-6">

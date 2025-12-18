@@ -16,10 +16,11 @@ export default function Signup() {
   });
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.fullName || !formData.email || !formData.password || !formData.confirmPassword) {
       setToastMessage("Please fill in all fields");
       setShowToast(true);
@@ -38,15 +39,40 @@ export default function Signup() {
       return;
     }
 
-    setToastMessage("Account created successfully!");
-    setShowToast(true);
+    setIsLoading(true);
 
-    setTimeout(() => {
-      router.push(`/verify-email?email=${encodeURIComponent(formData.email)}`);
-    }, 1500);
-  };
+    try {
+      const response = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password,
+          name: formData.fullName,
+        }),
+      });
 
-  return (
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Signup failed');
+      }
+
+      setToastMessage("Account created successfully!");
+      setShowToast(true);
+
+      setTimeout(() => {
+        router.push(`/verify-email?email=${encodeURIComponent(formData.email)}`);
+      }, 1500);
+    } catch (error: any) {
+      setToastMessage(error.message || "Signup failed. Please try again.");
+      setShowToast(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };  return (
     <div className="relative min-h-screen flex bg-gray-100">
       {/* Left Side - Visual Content */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden items-end justify-start p-12 pb-20">
@@ -170,9 +196,10 @@ export default function Signup() {
 
             <button
               type="submit"
-              className="w-full bg-black text-white py-3.5 rounded-full font-medium hover:bg-gray-800 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer"
+              disabled={isLoading}
+              className="w-full bg-cyan-500 text-white py-3.5 rounded-full font-medium hover:bg-cyan-600 transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Sign up
+              {isLoading ? "Creating account..." : "Sign up"}
             </button>
 
             <div className="relative my-6">

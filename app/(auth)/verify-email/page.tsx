@@ -37,7 +37,7 @@ export default function VerifyEmail() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     const verificationCode = code.join("");
@@ -49,16 +49,36 @@ export default function VerifyEmail() {
 
     setIsVerifying(true);
     
-    // Simulate verification
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/auth/verify-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          code: verificationCode,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Verification failed');
+      }
+
       setToastMessage("Email verified successfully!");
       setShowToast(true);
-      setIsVerifying(false);
       
       setTimeout(() => {
         router.push("/login");
       }, 1500);
-    }, 1500);
+    } catch (error: any) {
+      setToastMessage(error.message || "Verification failed. Please try again.");
+      setShowToast(true);
+    } finally {
+      setIsVerifying(false);
+    }
   };
 
   const handleResend = () => {
