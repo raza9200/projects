@@ -110,7 +110,7 @@ export default function VerifyEmail() {
             <button
               type="submit"
               disabled={isVerifying}
-              className="w-full bg-cyan-500 text-white py-3.5 rounded-full font-medium hover:bg-cyan-600 transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-black text-white py-3.5 rounded-full font-medium hover:bg-gray-800 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer"
             >
               {isVerifying ? "Verifying..." : "Verify Email"}
             </button>
