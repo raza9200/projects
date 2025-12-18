@@ -48,6 +48,7 @@ export default function Signup() {
   return (
     <div className="relative min-h-screen flex bg-gray-50">
       <div>
+        {/* image placeholder */}
       </div>
 
       {/* Right Side - Form */}
@@ -149,7 +150,7 @@ export default function Signup() {
 
             <button
               type="submit"
-              className="w-full bg-cyan-500 text-white py-3.5 rounded-full font-medium hover:bg-cyan-600 transition-all duration-200 shadow-md hover:shadow-lg"
+              className="w-full bg-black text-white py-3.5 rounded-full font-medium hover:bg-gray-800 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer"
             >
               Sign up
             </button>
