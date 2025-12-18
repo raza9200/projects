@@ -82,6 +82,8 @@ export default function About() {
           </div>
         </div>
 
+        
+
         {/* Values Section */}
         <div className="bg-gradient-to-b from-gray-50 to-white py-24">
           <div className="max-w-7xl mx-auto px-4">
@@ -138,31 +140,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* Stats Section */}
-        <div className="bg-gradient-to-r from-gray-900 to-gray-800 py-20">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="grid md:grid-cols-4 gap-8 text-center">
-              <div className="group">
-                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">35+</div>
-                <div className="text-gray-300 text-lg">Years of Excellence</div>
-              </div>
-              <div className="group">
-                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">500K+</div>
-                <div className="text-gray-300 text-lg">Happy Customers</div>
-              </div>
-              <div className="group">
-                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">120+</div>
-                <div className="text-gray-300 text-lg">Countries Worldwide</div>
-              </div>
-              <div className="group">
-                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">98%</div>
-                <div className="text-gray-300 text-lg">Satisfaction Rate</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Team Section */}
         <div className="max-w-7xl mx-auto px-4 py-24">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-6">The Artisans</h2>
@@ -234,29 +211,29 @@ export default function About() {
           </div>
         </div>
 
-        {/* CTA Section */}
-        {/* <div className="bg-gradient-to-r from-orange-500 to-pink-600 py-24">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-5xl font-bold text-white mb-6">Join Our Story</h2>
-            <p className="text-xl text-white/90 mb-8 leading-relaxed">
-              Experience fashion that's crafted with passion, designed with purpose, and made to last a lifetime.
-            </p>
-            <div className="flex items-center justify-center gap-4">
-              <Link 
-                href="/shop"
-                className="bg-white text-orange-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition shadow-lg"
-              >
-                Explore Collection
-              </Link>
-              <Link 
-                href="/contact"
-                className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/10 transition"
-              >
-                Get in Touch
-              </Link>
+        {/* Stats Section */}
+        <div className="bg-gradient-to-r from-gray-900 to-gray-800 py-20">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="grid md:grid-cols-4 gap-8 text-center">
+              <div className="group">
+                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">35+</div>
+                <div className="text-gray-300 text-lg">Years of Excellence</div>
+              </div>
+              <div className="group">
+                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">500K+</div>
+                <div className="text-gray-300 text-lg">Happy Customers</div>
+              </div>
+              <div className="group">
+                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">120+</div>
+                <div className="text-gray-300 text-lg">Countries Worldwide</div>
+              </div>
+              <div className="group">
+                <div className="text-5xl font-bold text-white mb-2 group-hover:scale-110 transition-transform">98%</div>
+                <div className="text-gray-300 text-lg">Satisfaction Rate</div>
+              </div>
             </div>
           </div>
-        </div> */}
+        </div>
       </main>
 
       <Footer />
