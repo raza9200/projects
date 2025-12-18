@@ -70,7 +70,7 @@ export default function Home() {
 
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center gap-2 bg-white/30 backdrop-blur-sm px-3 py-2 rounded-full cursor-pointer hover:bg-white/50 transition">
             <span className="text-xs text-white uppercase tracking-wider">SCROLL ↓</span>
           </div>
         </div>
