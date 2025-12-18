@@ -49,7 +49,7 @@ export default function Signup() {
   return (
     <div className="relative min-h-screen flex bg-gray-100">
       {/* Left Side - Visual Content */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden items-center justify-center p-12">
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden items-end justify-start p-12 pb-20">
         <div className="absolute inset-0">
           <Image 
             src="/bg.jpeg" 
@@ -63,7 +63,7 @@ export default function Signup() {
           <h2 className="text-5xl font-bold mb-6 leading-tight">
             Fashion that speaks for itself
           </h2>
-          <p className="text-lg text-white/90 mt-8">
+          <p className="text-lg text-white/90">
             Join VOGUE today and discover timeless pieces that elevate your wardrobe.
           </p>
         </div>

@@ -157,7 +157,7 @@ export default function Login() {
       </div>
 
       {/* Right Side - Visual Content */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden items-center justify-center p-12">
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden items-end justify-start p-12 pb-20">
         <div className="absolute inset-0">
           <Image 
             src="/bg.jpeg" 
@@ -167,7 +167,7 @@ export default function Login() {
             priority
           />
         </div>
-        <div className="relative z-10 max-w-lg text-white text-center">
+        <div className="relative z-10 max-w-lg text-white">
           <h2 className="text-5xl font-bold mb-6 leading-tight">
             Discover Your Style
           </h2>
