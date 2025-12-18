@@ -40,9 +40,9 @@ export default function Signup() {
 
     setToastMessage("Account created successfully!");
     setShowToast(true);
-    
+
     setTimeout(() => {
-      router.push("/login");
+      router.push(`/verify-email?email=${encodeURIComponent(formData.email)}`);
     }, 1500);
   };
 

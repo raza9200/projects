@@ -99,11 +99,17 @@ export default function Login() {
               </div>
             </div>
 
+            <div className="flex items-center justify-end">
+              <Link href="/forgot-password" className="text-sm text-cyan-500 hover:text-cyan-600 font-medium">
+                Forgot password?
+              </Link>
+            </div>
+
             <button
               type="submit"
               className="w-full bg-black text-white py-3.5 rounded-full font-medium hover:bg-gray-800 transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer"
               >
-              Sign up
+              Sign in
             </button>
 
             <div className="relative my-6">
