@@ -162,7 +162,9 @@ export default function Cart() {
                 </div>
 
                 <button className="w-full bg-gray-900 hover:bg-gray-800 text-white py-4 rounded-xl font-semibold text-lg transition shadow-lg mb-3">
-                  Proceed to Checkout
+                  <Link href="/checkout">
+                    Proceed to Checkout
+                  </Link>
                 </button>
 
                 <div className="space-y-3 text-sm text-gray-600">
