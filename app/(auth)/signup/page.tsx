@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Toast from "../../components/Toast";
@@ -46,9 +47,28 @@ export default function Signup() {
   };
 
   return (
-    <div className="relative min-h-screen flex bg-gray-50">
-      <div>
-        {/* image placeholder */}
+    <div className="relative min-h-screen flex bg-gray-100">
+      {/* Left Side - Visual Content */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden items-center justify-center p-12">
+        <div className="absolute inset-0">
+          <Image 
+            src="/bg.jpeg" 
+            alt="Fashion background" 
+            fill
+            className="object-cover"
+            priority
+          />
+        </div>
+        <div className="relative z-10 max-w-lg text-white">
+          <h2 className="text-5xl font-bold mb-6 leading-tight">
+            Fashion that speaks for itself
+          </h2>
+          <p className="text-lg text-white/90 mt-8">
+            Join VOGUE today and discover timeless pieces that elevate your wardrobe.
+          </p>
+        </div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
       </div>
 
       {/* Right Side - Form */}
