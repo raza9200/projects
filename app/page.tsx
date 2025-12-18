@@ -1,21 +1,23 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <div className="relative min-h-screen">
       {/* Navigation */}
       <nav className="fixed top-8 left-1/2 -translate-x-1/2 z-50">
         <div className="bg-white rounded-full shadow-lg px-6 py-3 flex items-center gap-8">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center">
               <div className="w-3 h-3 bg-white rounded-full" />
             </div>
             <span className="font-semibold text-gray-900">Haven</span>
-          </div>
+          </Link>
           <div className="flex items-center gap-6 text-sm">
-            <a href="#" className="text-gray-700 hover:text-gray-900">Home</a>
-            <a href="#" className="text-gray-700 hover:text-gray-900">Usecases</a>
-            <a href="#" className="text-gray-700 hover:text-gray-900">Pricing</a>
-            <a href="#" className="text-gray-700 hover:text-gray-900">Careers</a>
-            <a href="#" className="text-gray-700 hover:text-gray-900">Contact</a>
+            <Link href="/" className="text-gray-900 font-medium">Home</Link>
+            <Link href="/usecases" className="text-gray-700 hover:text-gray-900">Usecases</Link>
+            <Link href="/pricing" className="text-gray-700 hover:text-gray-900">Pricing</Link>
+            <Link href="/careers" className="text-gray-700 hover:text-gray-900">Careers</Link>
+            <Link href="/contact" className="text-gray-700 hover:text-gray-900">Contact</Link>
           </div>
           <button className="bg-gray-900 text-white px-6 py-2 rounded-full text-sm hover:bg-gray-800 transition">
             Login
