@@ -242,3 +242,124 @@ function generateVerificationToken(): string {
   // Generate 6-digit code
   return Math.floor(100000 + Math.random() * 900000).toString();
 }
+
+// User management utilities (Admin)
+export async function getAllUsers() {
+  return prisma.user.findMany({
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      role: true,
+      emailVerified: true,
+      createdAt: true,
+      updatedAt: true,
+      _count: {
+        select: {
+          orders: true,
+          reviews: true,
+        },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}
+
+export async function updateUserRole(userId: string, role: 'USER' | 'MANAGER' | 'ADMIN') {
+  return prisma.user.update({
+    where: { id: userId },
+    data: { role },
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      role: true,
+      emailVerified: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+}
+
+export async function deleteUser(userId: string) {
+  return prisma.user.delete({
+    where: { id: userId },
+  });
+}
+
+// Product management utilities (Manager/Admin)
+export async function updateProduct(
+  productId: string,
+  data: {
+    name?: string;
+    description?: string;
+    price?: number;
+    originalPrice?: number;
+    category?: string;
+    subcategory?: string;
+    image?: string;
+    images?: string[];
+    stockQuantity?: number;
+    sizes?: string[];
+    colors?: string[];
+    material?: string;
+    tags?: string[];
+    featured?: boolean;
+    sale?: boolean;
+  }
+) {
+  return prisma.product.update({
+    where: { id: productId },
+    data: {
+      ...data,
+      inStock: data.stockQuantity !== undefined ? data.stockQuantity > 0 : undefined,
+    },
+  });
+}
+
+export async function deleteProduct(productId: string) {
+  return prisma.product.delete({
+    where: { id: productId },
+  });
+}
+
+// Analytics utilities (Admin)
+export async function getAnalytics() {
+  const [totalUsers, totalProducts, totalOrders, recentOrders] = await Promise.all([
+    prisma.user.count(),
+    prisma.product.count(),
+    prisma.order.count(),
+    prisma.order.findMany({
+      take: 10,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        user: {
+          select: {
+            id: true,
+            email: true,
+            name: true,
+          },
+        },
+        items: {
+          include: {
+            product: true,
+          },
+        },
+      },
+    }),
+  ]);
+
+  const totalRevenue = await prisma.order.aggregate({
+    _sum: {
+      total: true,
+    },
+  });
+
+  return {
+    totalUsers,
+    totalProducts,
+    totalOrders,
+    totalRevenue: totalRevenue._sum.total || 0,
+    recentOrders,
+  };
+}

@@ -16,6 +16,7 @@ model User {
   email             String    @unique
   name              String?
   password          String
+  role              UserRole  @default(USER)
   emailVerified     Boolean   @default(false)
   verificationToken String?
   resetToken        String?
@@ -27,6 +28,7 @@ model User {
   reviews           Review[]
   
   @@index([email])
+  @@index([role])
 }
 
 // Product model for catalog
@@ -122,4 +124,10 @@ enum OrderStatus {
   SHIPPED
   DELIVERED
   CANCELLED
+}
+
+enum UserRole {
+  USER
+  MANAGER
+  ADMIN
 }
