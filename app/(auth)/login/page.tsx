@@ -54,8 +54,14 @@ export default function Login() {
       setToastMessage("Login successful!");
       setShowToast(true);
       
+      // Redirect based on user role
+      const userRole = data.user?.role;
       setTimeout(() => {
-        router.push("/");
+        if (userRole === 'ADMIN' || userRole === 'MANAGER') {
+          router.push("/admin");
+        } else {
+          router.push("/");
+        }
       }, 1500);
     } catch (error: any) {
       setToastMessage(error.message || "Login failed. Please try again.");
