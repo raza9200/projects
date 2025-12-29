@@ -1,10 +1,57 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createOrder } from '@/lib/db';
+import { verifyAuth } from '@/lib/auth';
+import prisma from '@/lib/prisma';
 import { jwtVerify } from 'jose';
 
 const secret = new TextEncoder().encode(
   process.env.NEXTAUTH_SECRET || 'default-secret-change-this'
 );
+
+// GET /api/orders - Get user's orders
+export async function GET(request: NextRequest) {
+  try {
+    const user = await verifyAuth(request);
+
+    if (!user) {
+      return NextResponse.json(
+        { error: 'Not authenticated' },
+        { status: 401 }
+      );
+    }
+
+    const orders = await prisma.order.findMany({
+      where: { userId: user.userId },
+      include: {
+        items: {
+          include: {
+            product: {
+              select: {
+                id: true,
+                name: true,
+                image: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+
+    return NextResponse.json(
+      { orders },
+      { status: 200 }
+    );
+  } catch (error) {
+    console.error('Get orders error:', error);
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}
 
 export async function POST(request: NextRequest) {
   try {
